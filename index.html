@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NayePankh Foundation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f3ff;
+    transition: 0.3s;
+}
+
+/* DARK MODE */
+.dark {
+    background: #121212;
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    display:flex;
+    justify-content:space-between;
+    padding:15px 30px;
+    background:#6a0dad;
+    color:white;
+}
+
+nav ul {
+    display:flex;
+    list-style:none;
+    gap:20px;
+}
+
+nav ul li {
+    cursor:pointer;
+}
+
+/* HERO */
+.hero {
+    text-align:center;
+    padding:100px 20px;
+    background: linear-gradient(to right, #6a0dad, #a855f7);
+    color:white;
+}
+
+.hero h1 {
+    font-size:50px;
+    font-weight:700;
+}
+
+.btn {
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    background:white;
+    color:#6a0dad;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+/* SECTIONS */
+section {
+    padding:60px 20px;
+    text-align:center;
+}
+
+/* CARDS */
+.cards {
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.card {
+    background:white;
+    padding:20px;
+    width:250px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover {
+    transform:translateY(-10px);
+}
+
+/* FORM */
+form {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    max-width:400px;
+    margin:auto;
+}
+
+input, textarea {
+    padding:10px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+/* FOOTER */
+footer {
+    background:#6a0dad;
+    color:white;
+    padding:20px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .hero h1 { font-size:30px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>NayePankh</h2>
+    <ul>
+        <li onclick="scrollToSection('home')">Home</li>
+        <li onclick="scrollToSection('about')">About</li>
+        <li onclick="scrollToSection('volunteer')">Volunteer</li>
+        <li onclick="scrollToSection('contact')">Contact</li>
+    </ul>
+    <button onclick="toggleDark()">🌙</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <h1>NayePankh Foundation</h1>
+    <p>Empowering Lives Through Education & Growth</p>
+    <button class="btn" onclick="showAlert()">Join Us</button>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>What We Do</h2>
+    <div class="cards">
+        <div class="card">Education Support</div>
+        <div class="card">Community Development</div>
+        <div class="card">Skill Building</div>
+    </div>
+</section>
+
+<!-- VOLUNTEER FORM -->
+<section id="volunteer">
+    <h2>Join as Volunteer</h2>
+    <form onsubmit="submitForm(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Why do you want to join?" required></textarea>
+        <button class="btn">Submit</button>
+    </form>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Email: contact@nayeankhfoundation.org</p>
+</section>
+
+<footer>
+    <p>© 2026 NayePankh Foundation</p>
+</footer>
+
+<script>
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+function showAlert() {
+    alert("Thanks for your interest!");
+}
+
+function toggleDark() {
+    document.body.classList.toggle("dark");
+}
+
+function submitForm(e) {
+    e.preventDefault();
+    alert("Form submitted successfully!");
+}
+</script>
+
+</body>
+</html>
